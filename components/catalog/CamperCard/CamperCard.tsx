@@ -59,8 +59,7 @@ export default function CamperCard({ camper }: CamperCardProps) {
         target="_blank"
         rel="noopener noreferrer"        
         className={css.showMoreBtn}        
-        >
-          Show more
+        >          Show more
         </Link>
       </div>
     </article>

@@ -1,17 +1,20 @@
+/* components/EmptyState/EmptyState.module.css */
 .wrapper {
-  width: 888px;
-  min-height: 840px;
+  width: 100%;
+  height: 100%;
   background-color: #f7f7f7;
   border-radius: 20px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 40px;
+  padding: 40px 24px;
   text-align: center;
 }
 
 .image {
+  width: 360px;
+  height: auto;
   margin-bottom: 24px;
   object-fit: contain;
 }
@@ -38,8 +41,8 @@
 
 .clearBtn,
 .viewAllBtn {
-  height: 56px;
-  padding: 0 32px;
+  height: 48px;
+  padding: 0 28px;
   border-radius: 200px;
   font-size: 16px;
   font-weight: 500;
@@ -48,7 +51,7 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
 }
 
 .clearBtn {
@@ -62,7 +65,7 @@
 }
 
 .viewAllBtn {
-  background-color: #7c8d82; /* або #e44848, якщо дотримуєшся основної палітри TravelTrucks */
+  background-color: #7c8d82;
   border: none;
   color: #ffffff;
 }
