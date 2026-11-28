@@ -1,12 +1,13 @@
-// Кореневий layout (лише <html>, <body>, підключення шрифтів)
-
 import type { Metadata } from 'next';
 import { inter, manrope } from './fonts';
+import Header from '@/components/Header/Header';
+import QueryProvider from '@/components/providers/QueryProvider';
 import './globals.css';
+import { Toaster } from 'react-hot-toast';
 
 export const metadata: Metadata = {
-  title: 'TravelTrucks',
-  description: 'Camper rental service',
+  title: 'TravelTrucks — Camper Rental',
+  description: 'Campers of your dreams. Rent a camper for your next trip.',
 };
 
 export default function RootLayout({
@@ -15,12 +16,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${manrope.variable}`}
-      suppressHydrationWarning
-    >
-      <body>{children}</body>
+    <html lang="en" suppressHydrationWarning>
+      <body className={`${inter.variable} ${manrope.variable}`}>
+        <QueryProvider>
+          <Header />
+          <main>{children}</main>
+          <Toaster position="top-right"/>
+        </QueryProvider>
+      </body>
     </html>
   );
 }

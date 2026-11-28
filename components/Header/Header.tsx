@@ -1,0 +1,35 @@
+'use client';
+
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import css from './Header.module.css';
+
+export default function Header() {
+    const pathname = usePathname();
+
+    return (
+        <header className={css.header}>
+            <div className={css.container}>
+                <Link href="/" className={css.logo} aria-label="TravelTrucks Home">
+                    Travel<span className={css.logoAccent}>Trucks</span>
+                </Link>
+
+                <nav className={css.nav} aria-label="Main navigation">
+                    <Link
+                        href="/"
+                        className={`${css.navLink} ${pathname === '/' ? css.active : ''}`}
+                    >
+                        Home
+                    </Link>
+                    <Link
+                        href="/catalog"
+                        className={`${css.navLink} ${pathname === '/catalog' ? css.active : ''
+                            }`}
+                    >
+                        Catalog
+                    </Link>
+                </nav>
+            </div>
+        </header>
+    );
+}

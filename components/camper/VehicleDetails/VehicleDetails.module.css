@@ -1,0 +1,63 @@
+.card {
+  padding: 24px;
+  border-radius: 20px;
+  background-color: #f7f7f7;
+}
+
+.heading {
+  margin: 0 0 24px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #101828;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 24px;
+  padding: 0 0 24px;
+  border-bottom: 1px solid #dadde1;
+  list-style: none;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 100px;
+  background-color: #f2f4f7;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #101828;
+  text-transform: capitalize;
+}
+
+.specsList {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.specRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #101828;
+}
+
+.specLabel {
+  margin: 0;
+}
+
+.specValue {
+  margin: 0;
+  text-transform: capitalize;
+}

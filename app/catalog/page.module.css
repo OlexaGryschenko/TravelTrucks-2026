@@ -1,0 +1,22 @@
+.catalogSection {
+  padding: 48px 0 52px;
+}
+
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 64px;
+  display: flex;
+  align-items: flex-start;
+  gap: 64px;
+}
+
+.sidebar {
+  flex-shrink: 0;
+  width: 360px;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+}
