@@ -1,3 +1,13 @@
+export type VehicleForm =
+  | 'alcove'
+  | 'panel_van'
+  | 'integrated'
+  | 'semi_integrated';
+
+export type TransmissionType = 'automatic' | 'manual';
+
+export type EngineType = 'diesel' | 'petrol' | 'hybrid' | 'electric';
+
 export interface GalleryItem {
   id: string;
   camperId: string;
@@ -22,6 +32,7 @@ export interface CamperListItem {
   price: number;
   rating: number;
   location: string;
+  description: string;
   form: string;
   length: string;
   width: string;
@@ -37,7 +48,6 @@ export interface CamperListItem {
 
 // Повний об'єкт з GET /campers/{camperId}
 export interface Camper extends Omit<CamperListItem, 'coverImage'> {
-  description: string;
   gallery: GalleryItem[];
   createdAt?: string;
   updatedAt?: string;
@@ -52,7 +62,7 @@ export interface CampersResponse {
 }
 
 export interface FiltersResponse {
-  forms: string[];
-  transmissions: string[];
-  engines: string[];
+  forms: VehicleForm[];
+  transmissions: TransmissionType[];
+  engines: EngineType[];
 }

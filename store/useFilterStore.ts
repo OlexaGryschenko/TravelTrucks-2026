@@ -1,11 +1,16 @@
 // store/useFilterStore.ts
 import { create } from 'zustand';
+import type {
+  EngineType,
+  TransmissionType,
+  VehicleForm,
+} from '@/types/camper';
 
 export interface CamperFilters {
   location: string;
-  form: string;
-  engine: string;
-  transmission: string;
+  form: VehicleForm | '';
+  engine: EngineType | '';
+  transmission: TransmissionType | '';
 }
 
 interface FilterState {
@@ -14,7 +19,7 @@ interface FilterState {
   resetFilters: () => void;
 }
 
-const initialFilters: CamperFilters = {
+export const initialFilters: CamperFilters = {
   location: '',
   form: '',
   engine: '',
@@ -23,6 +28,12 @@ const initialFilters: CamperFilters = {
 
 export const useFilterStore = create<FilterState>((set) => ({
   filters: initialFilters,
-  setFilters: (newFilters) => set({ filters: newFilters }),
+  setFilters: (newFilters) =>
+    set({
+      filters: {
+        ...newFilters,
+        location: newFilters.location.trim(),
+      },
+    }),
   resetFilters: () => set({ filters: initialFilters }),
 }));

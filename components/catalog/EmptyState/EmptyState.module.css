@@ -1,0 +1,72 @@
+.wrapper {
+  width: 888px;
+  min-height: 840px;
+  background-color: #f7f7f7;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  text-align: center;
+}
+
+.image {
+  margin-bottom: 24px;
+  object-fit: contain;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.33;
+  color: #101828;
+  margin-bottom: 12px;
+}
+
+.text {
+  font-size: 16px;
+  line-height: 1.5;
+  color: #475467;
+  margin-bottom: 32px;
+}
+
+.actions {
+  display: flex;
+  gap: 16px;
+}
+
+.clearBtn,
+.viewAllBtn {
+  height: 56px;
+  padding: 0 32px;
+  border-radius: 200px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.clearBtn {
+  background-color: #ffffff;
+  border: 1px solid #dadde1;
+  color: #101828;
+}
+
+.clearBtn:hover {
+  border-color: #d84343;
+}
+
+.viewAllBtn {
+  background-color: #7c8d82; /* або #e44848, якщо дотримуєшся основної палітри TravelTrucks */
+  border: none;
+  color: #ffffff;
+}
+
+.viewAllBtn:hover {
+  opacity: 0.9;
+}

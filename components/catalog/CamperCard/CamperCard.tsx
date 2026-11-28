@@ -1,16 +1,16 @@
 import Link from 'next/link';
-import { Camper } from '@/types/camper';
+import { CamperListItem } from '@/types/camper';
 import css from './CamperCard.module.css';
 
 import { BsDiagram3, BsFuelPump, BsMap } from 'react-icons/bs';
 import { FaCar, FaStar } from 'react-icons/fa6';
 
 interface CamperCardProps {
-  camper: Camper;
+  camper: CamperListItem;
 }
 
 export default function CamperCard({ camper }: CamperCardProps) {
-  const previewImage = camper.gallery[0]?.thumb || '/images/placeholder.jpg';
+  const previewImage = camper.coverImage || '/images/camp000.png';
 
   return (
     <article className={css.card}>

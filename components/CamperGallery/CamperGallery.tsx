@@ -6,6 +6,8 @@ import { FreeMode, Navigation, Thumbs } from 'swiper/modules';
 import type { Swiper as SwiperType } from 'swiper';
 import { GalleryItem } from '@/types/camper';
 
+import Image from 'next/image'
+
 import 'swiper/css';
 import 'swiper/css/free-mode';
 import 'swiper/css/navigation';
@@ -40,7 +42,7 @@ export default function CamperGallery({ gallery, name }: CamperGalleryProps) {
       >
         {sortedGallery.map((item, idx) => (
           <SwiperSlide key={item.id || idx}>
-            <img
+            <Image
               src={item.original}
               alt={`${name} — photo ${idx + 1}`}
               className={css.mainImage}
@@ -62,7 +64,7 @@ export default function CamperGallery({ gallery, name }: CamperGalleryProps) {
         >
           {sortedGallery.map((item, idx) => (
             <SwiperSlide key={item.id || idx} className={css.thumbSlide}>
-              <img
+              <Image
                 src={item.thumb}
                 alt={`${name} — thumbnail ${idx + 1}`}
                 className={css.thumbImage}

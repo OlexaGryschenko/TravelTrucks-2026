@@ -1,25 +1,34 @@
 'use client';
 
 import { useState, type SubmitEvent } from 'react';
-import { useFilterStore, type CamperFilters } from '@/store/useFilterStore';
+import {
+  initialFilters as emptyFilters,
+  useFilterStore,
+  type CamperFilters,
+} from '@/store/useFilterStore';
+import type {
+  EngineType,
+  TransmissionType,
+  VehicleForm,
+} from '@/types/camper';
 import css from './FilterSidebar.module.css';
 
 import { BsMap } from 'react-icons/bs';
 // import { FaCar, FaStar } from 'react-icons/fa6';
 
-const VEHICLE_FORMS = [
+const VEHICLE_FORMS: { value: VehicleForm; label: string }[] = [
   { value: 'alcove', label: 'Alcove' },
   { value: 'panel_van', label: 'Panel Van' },
   { value: 'integrated', label: 'Integrated' },
   { value: 'semi_integrated', label: 'Semi Integrated' },
 ];
 
-const TRANSMISSIONS = [
+const TRANSMISSIONS: { value: TransmissionType; label: string }[] = [
   { value: 'automatic', label: 'Automatic' },
   { value: 'manual', label: 'Manual' },
 ];
 
-const ENGINES = [
+const ENGINES: { value: EngineType; label: string }[] = [
   { value: 'diesel', label: 'Diesel' },
   { value: 'petrol', label: 'Petrol' },
   { value: 'hybrid', label: 'Hybrid' },
@@ -38,6 +47,11 @@ function FilterForm({ initialFilters, onApply, onReset }: FilterFormProps) {
   const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     onApply(draft);
+  };
+
+  const handleReset = () => {
+    setDraft(emptyFilters);
+    onReset();
   };
 
   return (
@@ -73,8 +87,8 @@ function FilterForm({ initialFilters, onApply, onReset }: FilterFormProps) {
               className={css.radioInput}
               value={item.value}
               checked={draft.form === item.value}
-              onChange={(e) =>
-                setDraft((prev) => ({ ...prev, form: e.target.value }))
+              onChange={() =>
+                setDraft((prev) => ({ ...prev, form: item.value }))
               }
             />
             {item.label}
@@ -84,7 +98,7 @@ function FilterForm({ initialFilters, onApply, onReset }: FilterFormProps) {
 
       <fieldset className={css.group}>
         <legend className={css.groupTitle}>Engine</legend>
-        {TRANSMISSIONS.map((item) => (
+        {ENGINES.map((item) => (
           <label key={item.value} className={css.radioLabel}>
             <input
               type="radio"
@@ -92,8 +106,8 @@ function FilterForm({ initialFilters, onApply, onReset }: FilterFormProps) {
               className={css.radioInput}
               value={item.value}
               checked={draft.engine === item.value}
-              onChange={(e) =>
-                setDraft((prev) => ({ ...prev, engine: e.target.value }))
+              onChange={() =>
+                setDraft((prev) => ({ ...prev, engine: item.value }))
               }
             />
             {item.label}
@@ -103,7 +117,7 @@ function FilterForm({ initialFilters, onApply, onReset }: FilterFormProps) {
 
       <fieldset className={css.group}>
         <legend className={css.groupTitle}>Transmission</legend>
-        {ENGINES.map((item) => (
+        {TRANSMISSIONS.map((item) => (
           <label key={item.value} className={css.radioLabel}>
             <input
               type="radio"
@@ -111,8 +125,8 @@ function FilterForm({ initialFilters, onApply, onReset }: FilterFormProps) {
               className={css.radioInput}
               value={item.value}
               checked={draft.transmission === item.value}
-              onChange={(e) =>
-                setDraft((prev) => ({ ...prev, transmission: e.target.value }))
+              onChange={() =>
+                setDraft((prev) => ({ ...prev, transmission: item.value }))
               }
             />
             {item.label}
@@ -124,7 +138,7 @@ function FilterForm({ initialFilters, onApply, onReset }: FilterFormProps) {
         <button type="submit" className={css.searchBtn}>
           Search
         </button>
-        <button type="button" className={css.clearBtn} onClick={onReset}>
+        <button type="button" className={css.clearBtn} onClick={handleReset}>
           ✕ Clear filters
         </button>
       </div>

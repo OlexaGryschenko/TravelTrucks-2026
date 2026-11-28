@@ -1,8 +1,8 @@
 import { notFound } from 'next/navigation';
 import { BsMap } from 'react-icons/bs';
 import { FaStar } from 'react-icons/fa6';
-import { fetchCamperById } from '@/services/api';
-import CamperGallery from '@/components/camper/CamperGallery/CamperGallery';
+import { fetchCamperById, fetchCamperReviews } from '@/services/api';
+import CamperGallery from '@/components/CamperGallery/CamperGallery';
 import VehicleDetails from '@/components/camper/VehicleDetails/VehicleDetails';
 import ReviewsList from '@/components/camper/ReviewsList/ReviewsList';
 import BookingForm from '@/components/camper/BookingForm/BookingForm';
@@ -23,6 +23,8 @@ export default async function CamperDetailsPage({
   } catch {
     notFound();
   }
+
+  const reviews = await fetchCamperReviews(camperId);
 
   return (
     <section className={css.detailsSection}>
@@ -57,7 +59,7 @@ export default async function CamperDetailsPage({
 
         <div className={css.bottomGrid}>
           <div className={css.reviewsColumn}>
-            <ReviewsList reviews={camper.reviews} />
+            <ReviewsList reviews={reviews} />
           </div>
 
           <aside className={css.formColumn}>

@@ -1,5 +1,6 @@
 // /catalog (каталог із фільтрами)
 
+import type { Metadata } from 'next';
 import FilterSidebar from '@/components/catalog/FilterSidebar/FilterSidebar';
 import CamperList from '@/components/catalog/CamperList/CamperList';
 import css from './page.module.css';

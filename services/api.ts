@@ -4,8 +4,7 @@ import { CamperFilters } from '../store/useFilterStore';
 
 const api = axios.create({
   baseURL:
-    process.env.NEXT_PUBLIC_API_URL ||
-    'https://campers-api.goit.study',
+    process.env.NEXT_PUBLIC_API_URL
 });
 
 export interface FetchCampersParams extends CamperFilters {
