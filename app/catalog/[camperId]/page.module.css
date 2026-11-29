@@ -8,10 +8,16 @@
   padding: 0 64px;
   display: flex;
   flex-direction: column;
-  gap: 44px;
+  gap: 88px;
 }
 
-.topGrid,
+.topGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+  align-items: stretch;
+}
+
 .bottomGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -22,21 +28,23 @@
 .infoColumn {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 16px;
+  height: 100%;
 }
 
 .summaryCard {
-  padding: 24px;
+  padding: 20px 24px;
   border-radius: 20px;
-  background-color: #f7f7f7;
+  background-color: var(--inputs);
 }
 
 .title {
   margin: 0 0 8px;
+  font-family: var(--font-family), sans-serif;
   font-size: 24px;
   font-weight: 600;
   line-height: 1.33;
-  color: #101828;
+  color: var(--main);
 }
 
 .meta {
@@ -44,9 +52,11 @@
   align-items: center;
   gap: 16px;
   margin-bottom: 16px;
+  font-family: var(--font-family), sans-serif;
   font-size: 16px;
+  font-weight: 400;
   line-height: 1.5;
-  color: #101828;
+  color: var(--main);
 }
 
 .rating,
@@ -58,15 +68,31 @@
 
 .price {
   margin: 0 0 24px;
+  font-family: var(--font-family), sans-serif;
   font-size: 24px;
   font-weight: 600;
   line-height: 1.33;
-  color: #101828;
+  color: var(--main);
 }
 
 .description {
   margin: 0;
+  font-family: var(--font-family), sans-serif;
   font-size: 16px;
+  font-weight: 400;
   line-height: 1.5;
-  color: #475467;
+  color: var(--text);
+  max-height: 120px;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+
+.reviewsHeading {
+  margin: 0;
+  font-family: var(--font-family), sans-serif;
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1.33;
+  color: var(--main, #101828);
 }

@@ -9,8 +9,6 @@ interface ReviewsListProps {
 export default function ReviewsList({ reviews }: ReviewsListProps) {
   return (
     <div className={css.wrapper}>
-      <h2 className={css.heading}>Reviews</h2>
-
       {reviews.length === 0 ? (
         <p className={css.empty}>No reviews yet.</p>
       ) : (

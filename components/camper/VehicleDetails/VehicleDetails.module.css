@@ -1,46 +1,51 @@
 .card {
-  padding: 24px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 24px;
   border-radius: 20px;
-  background-color: #f7f7f7;
+  background-color: var(--inputs);
 }
 
 .heading {
-  margin: 0 0 24px;
+  margin: 0 0 16px;
   font-size: 20px;
   font-weight: 600;
   line-height: 1.2;
-  color: #101828;
+  color: var(--main);
 }
 
 .badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0 0 24px;
-  padding: 0 0 24px;
-  border-bottom: 1px solid #dadde1;
   list-style: none;
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  gap: 6px;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--gray-light);
 }
 
 .badge {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 12px 18px;
+  justify-content: center;
+  white-space: nowrap;
+  padding: 10px 12px;
   border-radius: 100px;
-  background-color: #f2f4f7;
-  font-size: 16px;
+  background-color: var(--badges);
+  font-size: 14px;
   font-weight: 500;
-  line-height: 1.5;
-  color: #101828;
-  text-transform: capitalize;
+  line-height: 1.25;
+  color: var(--main);
 }
 
 .specsList {
-  margin: 0;
+  margin-top: auto;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
 }
 
 .specRow {
@@ -50,14 +55,13 @@
   font-size: 16px;
   font-weight: 500;
   line-height: 1.5;
-  color: #101828;
-}
-
-.specLabel {
-  margin: 0;
+  color: var(--main);
 }
 
 .specValue {
   margin: 0;
-  text-transform: capitalize;
+}
+
+.specLabel {
+  margin: 0;
 }

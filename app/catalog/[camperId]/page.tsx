@@ -57,15 +57,19 @@ export default async function CamperDetailsPage({
           </div>
         </div>
 
-        <div className={css.bottomGrid}>
-          <div className={css.reviewsColumn}>
-            <ReviewsList reviews={reviews} />
-          </div>
+        <section className={css.reviewsSection}>
+          <h2 className={css.reviewsHeading}>Reviews</h2>
 
-          <aside className={css.formColumn}>
-            <BookingForm camperName={camper.name} />
-          </aside>
-        </div>
+          <div className={css.bottomGrid}>
+            <div className={css.reviewsColumn}>
+              <ReviewsList reviews={reviews} />
+            </div>
+
+            <aside className={css.formColumn}>
+              <BookingForm camperName={camper.name} />
+            </aside>
+          </div>
+        </section>
       </div>
     </section>
   );

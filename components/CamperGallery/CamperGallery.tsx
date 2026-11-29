@@ -19,6 +19,9 @@ interface CamperGalleryProps {
   name: string;
 }
 
+
+
+
 export default function CamperGallery({ gallery, name }: CamperGalleryProps) {
   const [thumbsSwiper, setThumbsSwiper] = useState<SwiperType | null>(null);
 
@@ -45,17 +48,22 @@ export default function CamperGallery({ gallery, name }: CamperGalleryProps) {
             <Image
               src={item.original}
               alt={`${name} — photo ${idx + 1}`}
+              width={638}
+              height={505}
+              priority={idx === 0}
               className={css.mainImage}
+              loading="eager"
             />
           </SwiperSlide>
         ))}
+
       </Swiper>
 
       {sortedGallery.length > 1 && (
         <Swiper
           onSwiper={setThumbsSwiper}
           loop={sortedGallery.length > 4}
-          spaceBetween={16}
+          spaceBetween={31}
           slidesPerView={4}
           freeMode={true}
           watchSlidesProgress={true}
@@ -67,6 +75,8 @@ export default function CamperGallery({ gallery, name }: CamperGalleryProps) {
               <Image
                 src={item.thumb}
                 alt={`${name} — thumbnail ${idx + 1}`}
+                width={136}
+                height={144}
                 className={css.thumbImage}
               />
             </SwiperSlide>

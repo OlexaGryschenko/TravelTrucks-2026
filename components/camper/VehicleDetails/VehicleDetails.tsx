@@ -1,17 +1,3 @@
-import {
-  BsDiagram3,
-  BsFuelPump,
-  BsWind,
-  BsCupHot,
-  BsBroadcast,
-  BsDroplet,
-  BsTv,
-  BsSnow,
-  BsFire,
-  BsCheckCircle,
-} from 'react-icons/bs';
-import { FaCar } from 'react-icons/fa6';
-import type { IconType } from 'react-icons';
 import { Camper } from '@/types/camper';
 import css from './VehicleDetails.module.css';
 
@@ -19,17 +5,14 @@ interface VehicleDetailsProps {
   camper: Camper;
 }
 
-const AMENITY_ICONS: Record<string, IconType> = {
-  ac: BsWind,
-  bathroom: BsDroplet,
-  kitchen: BsCupHot,
-  tv: BsTv,
-  radio: BsBroadcast,
-  refrigerator: BsSnow,
-  microwave: BsFire,
-  gas: BsFuelPump,
-  water: BsDroplet,
-};
+const formatFormLabel = (value: string) =>
+  value
+    ? value.charAt(0).toUpperCase() + value.slice(1).replace(/_/g, ' ')
+    : '';
+
+const formatUnit = (value: string) =>
+  value ? value.replace(/(\d)([a-zA-Z])/g, '$1 $2') : '';
+
 
 export default function VehicleDetails({ camper }: VehicleDetailsProps) {
   const amenitiesList = Array.isArray(camper.amenities)
@@ -39,12 +22,12 @@ export default function VehicleDetails({ camper }: VehicleDetailsProps) {
     : [];
 
   const specs = [
-    { label: 'Form', value: camper.form },
-    { label: 'Length', value: camper.length },
-    { label: 'Width', value: camper.width },
-    { label: 'Height', value: camper.height },
-    { label: 'Tank', value: camper.tank },
-    { label: 'Consumption', value: camper.consumption },
+    { label: 'Form', value: formatFormLabel(camper.form) },
+    { label: 'Length', value: formatUnit(camper.length) },
+    { label: 'Width', value: formatUnit(camper.width) },
+    { label: 'Height', value: formatUnit(camper.height) },
+    { label: 'Tank', value: formatUnit(camper.tank) },
+    { label: 'Consumption', value: formatUnit(camper.consumption) },
   ];
 
   return (
@@ -52,27 +35,14 @@ export default function VehicleDetails({ camper }: VehicleDetailsProps) {
       <h2 className={css.heading}>Vehicle details</h2>
 
       <ul className={css.badges}>
-        <li className={css.badge}>
-          <BsDiagram3 size={20} aria-hidden="true" />
-          <span>{camper.transmission}</span>
-        </li>
-        <li className={css.badge}>
-          <BsFuelPump size={20} aria-hidden="true" />
-          <span>{camper.engine}</span>
-        </li>
-        <li className={css.badge}>
-          <FaCar size={20} aria-hidden="true" />
-          <span>{camper.form}</span>
-        </li>
-        {amenitiesList.map((amenity) => {
-          const Icon = AMENITY_ICONS[amenity.toLowerCase()] || BsCheckCircle;
-          return (
-            <li key={amenity} className={css.badge}>
-              <Icon size={20} aria-hidden="true" />
-              <span>{amenity === 'ac' ? 'AC' : amenity}</span>
-            </li>
-          );
-        })}
+        <li className={css.badge}>{formatFormLabel(camper.transmission)}</li>
+        <li className={css.badge}>{formatFormLabel(camper.engine)}</li>
+        <li className={css.badge}>{formatFormLabel(camper.form)}</li>
+        {amenitiesList.slice(0, 3).map((amenity) => (
+          <li key={amenity} className={css.badge}>
+            {amenity.toLowerCase() === 'ac' ? 'AC' : formatFormLabel(amenity)}
+          </li>
+        ))}
       </ul>
 
       <dl className={css.specsList}>
