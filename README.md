@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TravelTrucks — Camper Rental Web Application
 
-## Getting Started
+**TravelTrucks** is a modern web application for browsing, filtering, and booking campervans and motorhomes across Ukraine. Built with **Next.js (App Router)**, **TypeScript**, and **Zustand**, the platform provides a fast catalog with server-backed filtering, an interactive camper-matching quiz, and detailed vehicle galleries.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Key Features
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **Home & Interactive Camper Quiz (`/`):**
+  - Hero banner with direct catalog access and an embedded **"Вибери камперз саме для тебе!"** quiz widget.
+  - 3-step personality & preference quiz modal that maps user answers directly to vehicle filters (`engine`, `form`, `transmission`) in global state and redirects to pre-filtered catalog results.
+- **Camper Catalog (`/catalog`):**
+  - Dynamic filtering by **location**, **vehicle form** (`alcove`, `panel_van`, `integrated`, `semi_integrated`), **engine type** (`diesel`, `petrol`, `hybrid`, `electric`), and **transmission** (`automatic`, `manual`).
+  - Synchronized filter sidebar state via `useFilterStore` (Zustand) with instant reset and empty-state recovery.
+  - Paginated / load-more catalog browsing powered by **TanStack Query** and **Axios**.
+  - Persistent favorites list saved in browser storage.
+- **Camper Details & Booking (`/catalog/[id]`):**
+  - Interactive photo gallery with synchronized thumbnail navigation built with **Swiper** and optimized `next/image` loading.
+  - Detailed technical specifications (`Form`, `Length`, `Width`, `Height`, `Tank`, `Consumption`) and equipment badges.
+  - Customer reviews with star ratings and a validated booking form with date selection.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Tech Stack
 
-## Learn More
+- **Framework:** Next.js 16 (App Router) & React 19
+- **Language:** TypeScript
+- **State Management:** Zustand (`useFilterStore`, favorites store)
+- **Data Fetching:** TanStack Query (React Query) & Axios
+- **UI & Media:** CSS Modules, Swiper, `next/image`
+- **Backend API:** `https://campers-api.goit.study`
+- **Deployment:** Vercel
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```text
+├── app/                     # Next.js App Router pages and layouts
+│   ├── catalog/             # Catalog page & dynamic [id] camper details page
+│   └── page.tsx             # Home page (Hero + Quiz trigger)
+├── components/              # Modular UI components
+│   ├── catalog/             # Catalog list, CamperCard, FilterSidebar
+│   ├── camper/              # CamperGallery, specs, reviews, booking form
+│   ├── common/              # Reusable Button, Modal, Loader, EmptyState
+│   ├── Header/              # Top navigation bar
+│   ├── Hero/                # Landing Hero section & quiz card widget
+│   └── quiz/                # CamperQuizModal & step logic
+├── services/                # Axios API client and endpoint helpers
+├── store/                   # Zustand global stores
+├── types/                   # TypeScript interfaces & union types
+└── public/images/           # Static assets and quiz visuals
