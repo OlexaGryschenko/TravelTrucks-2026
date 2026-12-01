@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { CamperListItem } from '@/types/camper';
 import css from './CamperCard.module.css';
 
@@ -14,7 +15,7 @@ export default function CamperCard({ camper }: CamperCardProps) {
 
   return (
     <article className={css.card}>
-      <img
+      <Image
         src={previewImage}
         alt={camper.name}
         width={292}

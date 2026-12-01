@@ -14,11 +14,20 @@
   --green-hover: #6d7b75;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   padding: 0;
   margin: 0;
 }
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
 
 html {
   height: 100%;

@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import css from './Header.module.css';
+import Image from 'next/image';
 
 export default function Header() {
     const pathname = usePathname();
@@ -11,7 +12,13 @@ export default function Header() {
         <header className={css.header}>
             <div className={css.container}>
                 <Link href="/" className={css.logo} aria-label="TravelTrucks Home">
-                    Travel<span className={css.logoAccent}>Trucks</span>
+                    <Image
+                        src="/images/logo.svg"
+                        alt="TravelTrucks"
+                        width={136}
+                        height={16}
+                        priority
+                    />
                 </Link>
 
                 <nav className={css.nav} aria-label="Main navigation">

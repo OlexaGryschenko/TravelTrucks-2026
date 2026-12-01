@@ -1,20 +1,29 @@
 .hero {
+  position: relative;
   width: 100%;
-  min-height: calc(100vh - 72px);
+  height: calc(100vh - 73px);
   display: flex;
   align-items: center;
   background-color: #101828;
-  background-image: linear-gradient(
-      rgba(16, 24, 40, 0.2),
-      rgba(16, 24, 40, 0.2)
-    ),
-    url('/images/hero-bg.jpg');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  overflow: hidden;
+}
+
+.bgImage {
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(16, 24, 40, 0.2), rgba(16, 24, 40, 0.2));
+  z-index: 1;
 }
 
 .container {
+  position: relative;
+  z-index: 2;
   width: 100%;
   max-width: 1440px;
   margin: 0 auto;
@@ -43,9 +52,9 @@
   justify-content: center;
   min-width: 173px;
   height: 56px;
-  padding: 16px 48px;
+  padding: 16px 60px;
   border-radius: 200px;
-  background-color: #e44848;
+  background: var(--grey-green);
   font-size: 16px;
   font-weight: 500;
   line-height: 1.5;
@@ -57,5 +66,5 @@
 
 .ctaButton:hover,
 .ctaButton:focus-visible {
-  background-color: #d84343;
+  background: var(--green-hover);
 }
