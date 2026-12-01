@@ -45,15 +45,16 @@ export default function CamperGallery({ gallery, name }: CamperGalleryProps) {
       >
         {sortedGallery.map((item, idx) => (
           <SwiperSlide key={item.id || idx}>
-            <Image
-              src={item.original}
-              alt={`${name} — photo ${idx + 1}`}
-              width={638}
-              height={505}
-              priority={idx === 0}
-              className={css.mainImage}
-              loading="eager"
-            />
+            <div className={css.mainImageWrapper}>
+              <Image
+                src={item.original}
+                alt={`${name} — photo ${idx + 1}`}
+                fill
+                sizes="(max-width: 1440px) 100vw, 638px"
+                priority={idx === 0}
+                className={css.mainImage}
+              />
+            </div>
           </SwiperSlide>
         ))}
 
