@@ -51,6 +51,7 @@ export default function CamperGallery({ gallery, name }: CamperGalleryProps) {
                 alt={`${name} — photo ${idx + 1}`}
                 fill
                 sizes="(max-width: 1440px) 100vw, 638px"
+                loading={idx === 0 ? 'eager' : 'lazy'}
                 priority={idx === 0}
                 className={css.mainImage}
               />
@@ -73,6 +74,7 @@ export default function CamperGallery({ gallery, name }: CamperGalleryProps) {
         >
           {sortedGallery.map((item, idx) => (
             <SwiperSlide key={item.id || idx} className={css.thumbSlide}>
+              <div className={css.thumbImageWrapper}>
               <Image
                 src={item.thumb}
                 alt={`${name} — thumbnail ${idx + 1}`}
@@ -80,6 +82,7 @@ export default function CamperGallery({ gallery, name }: CamperGalleryProps) {
                 sizes="144px"
                 className={css.thumbImage}
               />
+              </div>
             </SwiperSlide>
           ))}
         </Swiper>

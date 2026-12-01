@@ -56,6 +56,7 @@
   overflow: hidden;
 }
 
+
 .thumbSlide {
   cursor: pointer;
   border-radius: 10px;
@@ -79,7 +80,11 @@
 
 .thumbImage {
   display: block;
+  object-fit: cover;
+}
+
+.thumbImageWrapper {
+  position: relative;
   width: 100%;
   height: 144px;
-  object-fit: cover;
 }
