@@ -1,6 +1,6 @@
-import Link from 'next/link';
 import Image from 'next/image';
 import { CamperListItem } from '@/types/camper';
+import Button from '@/components/common/Button/Button';
 import css from './CamperCard.module.css';
 
 import { BsDiagram3, BsFuelPump, BsMap } from 'react-icons/bs';
@@ -56,12 +56,14 @@ export default function CamperCard({ camper }: CamperCardProps) {
           </li>
         </ul>
 
-        <Link href={`/catalog/${camper.id}`} 
-        target="_blank"
-        rel="noopener noreferrer"        
-        className={css.showMoreBtn}        
-        >          Show more
-        </Link>
+        <Button
+          href={`/catalog/${camper.id}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={css.showMoreBtn}
+        >
+          Show more
+        </Button>
       </div>
     </article>
   );

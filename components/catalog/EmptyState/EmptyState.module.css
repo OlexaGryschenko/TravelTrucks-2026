@@ -39,37 +39,7 @@
   gap: 16px;
 }
 
-.clearBtn,
-.viewAllBtn {
+.actionBtn {
   height: 48px;
   padding: 0 28px;
-  border-radius: 200px;
-  font-size: 16px;
-  font-weight: 500;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  transition: background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
-}
-
-.clearBtn {
-  background-color: #ffffff;
-  border: 1px solid #dadde1;
-  color: #101828;
-}
-
-.clearBtn:hover {
-  border-color: #d84343;
-}
-
-.viewAllBtn {
-  background-color: #7c8d82;
-  border: none;
-  color: #ffffff;
-}
-
-.viewAllBtn:hover {
-  opacity: 0.9;
 }

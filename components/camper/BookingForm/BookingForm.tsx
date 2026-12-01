@@ -5,6 +5,7 @@ import { useParams } from 'next/navigation';
 import { BsExclamationCircle } from 'react-icons/bs';
 import toast from 'react-hot-toast';
 import { createBookingRequest } from '@/services/api';
+import Button from '@/components/common/Button/Button';
 import css from './BookingForm.module.css';
 
 interface BookingFormProps {
@@ -119,9 +120,9 @@ export default function BookingForm({ camperName }: BookingFormProps) {
           {errors.email && <p className={css.errorText}>{errors.email}</p>}
         </div>
 
-        <button type="submit" disabled={isSubmitting} className={css.submitBtn}>
+        <Button type="submit" disabled={isSubmitting} className={css.submitBtn}>
           {isSubmitting ? 'Sending...' : 'Send'}
-        </button>
+        </Button>
       </form>
     </div>
   );

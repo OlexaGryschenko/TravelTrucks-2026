@@ -2,7 +2,8 @@
 
 import Image from 'next/image';
 import { FiX } from 'react-icons/fi';
-import { useFilterStore } from '@/store/useFilterStore'; 
+import { useFilterStore } from '@/store/useFilterStore';
+import Button from '@/components/common/Button/Button';
 import css from './EmptyState.module.css';
 
 export default function EmptyState() {
@@ -30,13 +31,13 @@ export default function EmptyState() {
         Try adjusting your search or clearing some filters.
       </p>
       <div className={css.actions}>
-        <button type="button" onClick={handleReset} className={css.clearBtn}>
+        <Button variant="outline" onClick={handleReset} className={css.actionBtn}>
           <FiX size={18} />
           <span>Clear filters</span>
-        </button>
-        <button type="button" onClick={handleReset} className={css.viewAllBtn}>
+        </Button>
+        <Button onClick={handleReset} className={css.actionBtn}>
           View all campers
-        </button>
+        </Button>
       </div>
     </div>
   );

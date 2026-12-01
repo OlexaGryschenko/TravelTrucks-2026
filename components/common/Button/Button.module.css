@@ -1,0 +1,48 @@
+:where(.button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 56px;
+  padding: 16px 32px;
+  border-radius: 200px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 250ms cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 250ms cubic-bezier(0.4, 0, 0.2, 1),
+    color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+:where(.button):disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.primary {
+  border: none;
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+}
+
+.primary:hover:not(:disabled),
+.primary:focus-visible:not(:disabled) {
+  background-color: var(--btn-primary-hover);
+}
+
+.outline {
+  border: 1px solid var(--btn-outline-border);
+  background-color: var(--btn-outline-bg);
+  color: var(--btn-outline-text);
+}
+
+.outline:hover:not(:disabled),
+.outline:focus-visible:not(:disabled) {
+  border-color: var(--btn-outline-hover-border);
+  background-color: var(--btn-outline-hover-bg);
+}

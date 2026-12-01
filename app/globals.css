@@ -12,6 +12,14 @@
   --grey-green: #829b91;
   --olive: #f0f1f1;
   --green-hover: #6d7b75;
+  --btn-primary-bg: var(--grey-green);
+  --btn-primary-hover: var(--green-hover);
+  --btn-primary-text: var(--white);
+  --btn-outline-bg: var(--white);
+  --btn-outline-hover-bg: #f9fafb;
+  --btn-outline-border: var(--gray-light);
+  --btn-outline-hover-border: var(--grey-green);
+  --btn-outline-text: var(--main);
 }
 
 *,

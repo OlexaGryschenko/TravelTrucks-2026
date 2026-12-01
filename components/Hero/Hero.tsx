@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import Link from 'next/link';
+import Button from '@/components/common/Button/Button';
 import css from './Hero.module.css';
 
 export default function Hero() {
@@ -20,9 +20,9 @@ export default function Hero() {
         <p className={css.subtitle}>
           You can find everything you want in our catalog
         </p>
-        <Link href="/catalog" className={css.ctaButton}>
+        <Button href="/catalog" className={css.ctaButton}>
           View Now
-        </Link>
+        </Button>
       </div>
     </section>
   );

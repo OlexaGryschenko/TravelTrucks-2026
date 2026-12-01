@@ -1,5 +1,5 @@
 // # Сторінка 404
-import Link from 'next/link';
+import Button from '@/components/common/Button/Button';
 
 export default function NotFound() {
   return (
@@ -21,20 +21,9 @@ export default function NotFound() {
       <p style={{ margin: 0, fontSize: '18px', color: '#475467' }}>
         Sorry, the page you are looking for does not exist.
       </p>
-      <Link
-        href="/"
-        style={{
-          marginTop: '8px',
-          padding: '16px 32px',
-          borderRadius: '200px',
-          backgroundColor: '#7d948b',
-          color: '#ffffff',
-          textDecoration: 'none',
-          fontWeight: 500,
-        }}
-      >
+      <Button href="/" style={{ marginTop: '8px' }}>
         Back to Home
-      </Link>
+      </Button>
     </section>
   );
 }

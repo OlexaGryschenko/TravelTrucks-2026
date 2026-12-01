@@ -11,6 +11,7 @@ import type {
   TransmissionType,
   VehicleForm,
 } from '@/types/camper';
+import Button from '@/components/common/Button/Button';
 import css from './FilterSidebar.module.css';
 
 import { BsMap } from 'react-icons/bs';
@@ -135,12 +136,17 @@ function FilterForm({ initialFilters, onApply, onReset }: FilterFormProps) {
       </fieldset>
 
       <div className={css.actions}>
-        <button type="submit" className={css.searchBtn}>
+        <Button type="submit" className={css.searchBtn}>
           Search
-        </button>
-        <button type="button" className={css.clearBtn} onClick={handleReset}>
+        </Button>
+        <Button
+          type="button"
+          variant="outline"
+          className={css.clearBtn}
+          onClick={handleReset}
+        >
           ✕ Clear filters
-        </button>
+        </Button>
       </div>
     </form>
   );

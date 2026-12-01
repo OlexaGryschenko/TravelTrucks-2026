@@ -4,6 +4,7 @@ import { useInfiniteQuery } from '@tanstack/react-query';
 import { useFilterStore } from '@/store/useFilterStore';
 import { fetchCampers } from '@/services/api';
 import CamperCard from '../CamperCard/CamperCard';
+import Button from '@/components/common/Button/Button';
 import css from './CamperList.module.css';
 import EmptyState from '../EmptyState/EmptyState';
 
@@ -51,14 +52,14 @@ export default function CamperList() {
       </ul>
 
       {hasNextPage && (
-        <button
-          type="button"
+        <Button
+          variant="outline"
           className={css.loadMoreBtn}
           onClick={() => fetchNextPage()}
           disabled={isFetchingNextPage}
         >
           {isFetchingNextPage ? 'Loading...' : 'Load more'}
-        </button>
+        </Button>
       )}
     </div>
   );
