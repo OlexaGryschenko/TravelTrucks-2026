@@ -76,8 +76,8 @@ export default function CamperGallery({ gallery, name }: CamperGalleryProps) {
               <Image
                 src={item.thumb}
                 alt={`${name} — thumbnail ${idx + 1}`}
-                width={136}
-                height={144}
+                fill
+                sizes="144px"
                 className={css.thumbImage}
               />
             </SwiperSlide>
