@@ -77,3 +77,44 @@ export async function fetchCamperFilters(): Promise<FiltersResponse> {
   const { data } = await api.get<FiltersResponse>('/campers/filters');
   return data;
 }
+
+export async function fetchUniqueLocations(): Promise<string[]> {
+  const firstPage = await fetchCampers({
+    page: 1,
+    perPage: 10,
+    location: '',
+    form: '',
+    engine: '',
+    transmission: '',
+  });
+
+  const allCampers = [...(firstPage.campers ?? [])];
+
+  if (firstPage.totalPages > 1) {
+    const restPages = Array.from(
+      { length: firstPage.totalPages - 1 },
+      (_, idx) =>
+        fetchCampers({
+          page: idx + 2,
+          perPage: 10,
+          location: '',
+          form: '',
+          engine: '',
+          transmission: '',
+        })
+    );
+
+    const responses = await Promise.all(restPages);
+    responses.forEach((res) => {
+      allCampers.push(...(res.campers ?? []));
+    });
+  }
+
+  return Array.from(
+    new Set(
+      allCampers
+        .map((camper) => camper.location?.trim())
+        .filter((loc): loc is string => Boolean(loc))
+    )
+  ).sort((a, b) => a.localeCompare(b));
+}

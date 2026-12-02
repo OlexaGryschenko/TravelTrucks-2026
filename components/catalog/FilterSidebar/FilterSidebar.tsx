@@ -1,5 +1,7 @@
 'use client';
 
+import  LocationSelect  from '@/components/LocationSelect/LocationSelect';
+
 import { useState, type SubmitEvent } from 'react';
 import {
   initialFilters as emptyFilters,
@@ -14,8 +16,6 @@ import type {
 import Button from '@/components/common/Button/Button';
 import css from './FilterSidebar.module.css';
 
-import { BsMap } from 'react-icons/bs';
-// import { FaCar, FaStar } from 'react-icons/fa6';
 
 const VEHICLE_FORMS: { value: VehicleForm; label: string }[] = [
   { value: 'alcove', label: 'Alcove' },
@@ -57,24 +57,12 @@ function FilterForm({ initialFilters, onApply, onReset }: FilterFormProps) {
 
   return (
     <form className={css.form} onSubmit={handleSubmit}>
-      <div className={css.locationGroup}>
-        <label htmlFor="location-input" className={css.locationLabel}>
-          Location
-        </label>
-        <div className={css.inputWrapper}>
-          <BsMap size={20} className={css.mapIcon} />
-          <input
-            id="location-input"
-            type="text"
-            className={css.input}
-            placeholder="Kyiv"
-            value={draft.location}
-            onChange={(e) =>
-              setDraft((prev) => ({ ...prev, location: e.target.value }))
-            }
-          />
-        </div>
-      </div>
+      <LocationSelect
+        value={draft.location}
+        onChange={(newLocation) =>
+          setDraft((prev) => ({ ...prev, location: newLocation }))
+        }
+      />
 
       <h2 className={css.filtersHeading}>Filters</h2>
 
