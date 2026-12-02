@@ -5,28 +5,13 @@ import { useQuery } from '@tanstack/react-query';
 import { BsMap } from 'react-icons/bs';
 import css from './LocationSelect.module.css';
 import { fetchUniqueLocations } from '@/services/api';
+import { formatLocation } from '@/utils/formatLocation';
 
 
 interface LocationSelectProps {
   value: string; // Сире значення з API для фільтрації: "Ukraine, Kyiv"
   onChange: (value: string) => void;
 }
-
-// Перетворює "Ukraine, Kyiv" -> "Kyiv, Ukraine" для відображення
-const formatLocation = (rawLocation: string): string => {
-  const parts = rawLocation
-    .split(',')
-    .map((part) => part.trim())
-    .filter(Boolean);
-
-  if (parts.length === 2) {
-    return `${parts[1]}, ${parts[0]}`;
-  }
-  return rawLocation;
-};
-
-
- 
 
 export default function LocationSelect({ value, onChange }: LocationSelectProps) {
   const [isOpen, setIsOpen] = useState(false);

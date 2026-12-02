@@ -7,6 +7,7 @@ import VehicleDetails from '@/components/camper/VehicleDetails/VehicleDetails';
 import ReviewsList from '@/components/camper/ReviewsList/ReviewsList';
 import BookingForm from '@/components/camper/BookingForm/BookingForm';
 import css from './page.module.css';
+import { formatLocation } from '@/utils/formatLocation';
 
 interface CamperDetailsPageProps {
   params: Promise<{ camperId: string }>;
@@ -45,7 +46,7 @@ export default async function CamperDetailsPage({
                 </span>
                 <span className={css.location}>
                   <BsMap size={16} aria-hidden="true" />
-                  {camper.location}
+                  {formatLocation(camper.location)}
                 </span>
               </div>
 

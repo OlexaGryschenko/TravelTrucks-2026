@@ -2,6 +2,7 @@ import Image from 'next/image';
 import { CamperListItem } from '@/types/camper';
 import Button from '@/components/common/Button/Button';
 import css from './CamperCard.module.css';
+import { formatLocation } from '@/utils/formatLocation';
 
 import { BsDiagram3, BsFuelPump, BsMap } from 'react-icons/bs';
 import { FaCar, FaStar } from 'react-icons/fa6';
@@ -36,7 +37,7 @@ export default function CamperCard({ camper }: CamperCardProps) {
            {camper.rating} ({camper.totalReviews} Reviews)
           </span>
           <BsMap size={16} aria-hidden="true" />
-          <span className={css.location}>{camper.location}</span>
+          <span className={css.location}>{formatLocation(camper.location)}</span>
         </div>
 
         <p className={css.description}>{camper.description}</p>
