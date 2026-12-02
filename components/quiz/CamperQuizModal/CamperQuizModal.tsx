@@ -172,7 +172,7 @@ function QuizContent({ onClose }: { onClose: () => void }) {
     <div className={css.container}>
       <header className={css.header}>
         <h2 id="camper-quiz-title" className={css.title}>
-          Взнай який камперз тобі підходить
+          Вибери камперс саме для тебе!
         </h2>
         {!isSummaryStep && (
           <p className={css.progress}>
