@@ -24,9 +24,9 @@ export const metadata: Metadata = {
     siteName: 'TravelTrucks',
     images: [
       {
-        url: '/images/hero-bg.jpg',
+        url: '/images/og-preview.jpg',
         width: 1200,
-        height: 630,
+        height: 640,
         alt: 'TravelTrucks camper van on the road',
       },
     ],
