@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'TravelTrucks — Camper Rental',
     description: 'Browse and book fully equipped campers for your next adventure.',
-    images: ['/images/hero-bg.jpg'],
+    images: ['/images/og-preview.jpg'],
   },
   robots: {
     index: false,
