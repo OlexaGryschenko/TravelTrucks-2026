@@ -19,8 +19,8 @@ export default function CamperCard({ camper }: CamperCardProps) {
       <Image
         src={previewImage}
         alt={camper.name}
-        width={292}
-        height={320}
+        width={219}
+        height={240}
         className={css.image}
         loading="lazy"
       />
